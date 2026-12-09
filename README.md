@@ -7,6 +7,8 @@ ClearAuth reads a patient's FHIR R4 chart and finds the coverage policy for the 
 
 Every draft goes through a grounding check before anyone sees it.
 
+**Live demo:** https://clearauth.onrender.com (free instance: the first load after idle can take ~30–60 s)
+
 > **Synthetic data only.** Every patient, clinician and note is fictional, and the policies are illustrative. They are modeled on public criteria such as CMS National Coverage Determinations, but they are not any payer's actual policy. This is not a coverage determination tool.
 
 ![Review of a CPAP request after a documentation addendum](docs/review.png)
