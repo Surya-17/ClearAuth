@@ -1,0 +1,31 @@
+{
+  "id": "cpap-osa",
+  "title": "CPAP Therapy for Obstructive Sleep Apnea",
+  "version": "2026.1",
+  "payer": "Illustrative policy for demonstration (not an actual payer's policy)",
+  "based_on": "Adapted and simplified from CMS National Coverage Determination 240.4 (public domain)",
+  "services": [{ "system": "HCPCS", "code": "E0601", "display": "Continuous positive airway pressure (CPAP) device" }],
+  "sections": [
+    { "id": "1", "heading": "Scope", "text": "This policy addresses an initial 12-week trial of CPAP therapy for adult members with obstructive sleep apnea (OSA)." },
+    { "id": "2.1", "heading": "Diagnosis", "text": "The member must have a diagnosis of obstructive sleep apnea established by a facility-based polysomnogram (PSG) or a qualifying home sleep test (HST)." },
+    { "id": "2.2", "heading": "Severity", "text": "The sleep test must show an apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) of at least 15 events per hour; or an AHI/RDI of 5 to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke." },
+    { "id": "2.3", "heading": "Age", "text": "The member must be 18 years of age or older." },
+    { "id": "3", "heading": "Continued coverage", "text": "Coverage beyond the initial 12 weeks requires documented adherence of at least 4 hours per night on 70% of nights during a consecutive 30-day period, and a clinical re-evaluation showing benefit." },
+    { "id": "4", "heading": "Required documentation", "text": "Sleep study report with AHI/RDI; clinical notes documenting symptoms or qualifying comorbidities when AHI/RDI is 5 to 14." }
+  ],
+  "criteria": [
+    { "id": "C1", "section": "2.1", "text": "Diagnosis of obstructive sleep apnea", "check": { "type": "condition", "codes": ["G47.33"] } },
+    { "id": "C2", "section": "2.2", "text": "AHI ≥ 15, or AHI 5–14 with documented symptoms or qualifying comorbidity",
+      "check": { "type": "any_of", "checks": [
+        { "type": "observation", "code": "AHI", "label": "Apnea-hypopnea index", "op": ">=", "value": 15, "within_days": 365 },
+        { "type": "all_of", "checks": [
+          { "type": "observation", "code": "AHI", "label": "Apnea-hypopnea index", "op": ">=", "value": 5, "within_days": 365 },
+          { "type": "any_of", "checks": [
+            { "type": "note", "label": "Documented OSA symptoms", "patterns": ["daytime sleepiness", "excessive sleepiness", "falls asleep", "epworth", "impaired cognition", "difficulty concentrating", "insomnia", "mood disorder", "depressed mood"] },
+            { "type": "condition", "label": "Qualifying comorbidity", "codes": ["I10", "I25.10", "Z86.73"] }
+          ] }
+        ] }
+      ] } },
+    { "id": "C3", "section": "2.3", "text": "Member is at least 18 years old", "check": { "type": "age", "op": ">=", "value": 18 } }
+  ]
+}

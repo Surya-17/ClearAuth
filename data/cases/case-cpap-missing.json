@@ -1,0 +1,150 @@
+{
+  "id": "case-cpap-missing",
+  "title": "CPAP: mild OSA",
+  "summary": "AHI 9.1 on home test; note does not yet document symptoms.",
+  "expected": "Missing documentation",
+  "request_date": "2026-11-16",
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "id": "case-cpap-missing",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:case-cpap-missing-case-cpap-missing-pt",
+        "resource": {
+          "resourceType": "Patient",
+          "name": [
+            {
+              "given": [
+                "Noor"
+              ],
+              "family": "Castellanos"
+            }
+          ],
+          "gender": "female",
+          "birthDate": "1985-07-02",
+          "id": "case-cpap-missing-pt"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-missing-con-2",
+        "resource": {
+          "resourceType": "Condition",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "code": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "G47.33",
+                "display": "Obstructive sleep apnea"
+              }
+            ],
+            "text": "Obstructive sleep apnea"
+          },
+          "onsetDateTime": "2026-11-03",
+          "id": "con-2",
+          "subject": {
+            "reference": "Patient/case-cpap-missing-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-missing-obs-3",
+        "resource": {
+          "resourceType": "Observation",
+          "status": "final",
+          "code": {
+            "coding": [
+              {
+                "system": "urn:clearauth:local",
+                "code": "AHI",
+                "display": "Apnea-hypopnea index (home sleep test)"
+              }
+            ],
+            "text": "Apnea-hypopnea index (home sleep test)"
+          },
+          "valueQuantity": {
+            "value": 9.1,
+            "unit": "events/h"
+          },
+          "effectiveDateTime": "2026-10-30",
+          "note": [
+            {
+              "text": "Type III home sleep apnea test"
+            }
+          ],
+          "id": "obs-3",
+          "subject": {
+            "reference": "Patient/case-cpap-missing-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-missing-doc-4",
+        "resource": {
+          "resourceType": "DocumentReference",
+          "status": "current",
+          "type": {
+            "text": "Primary care visit"
+          },
+          "date": "2026-11-03",
+          "author": [
+            {
+              "display": "Dr. Owen Becker"
+            }
+          ],
+          "content": [
+            {
+              "attachment": {
+                "contentType": "text/plain",
+                "data": "NDEteWVhci1vbGQgd29tYW4gd2l0aCBoYWJpdHVhbCBzbm9yaW5nLiBIb21lIHNsZWVwIHRlc3Qgc2hvd3MgQUhJIDkuMSBldmVudHMvaCwgY29uc2lzdGVudCB3aXRoIG1pbGQgb2JzdHJ1Y3RpdmUgc2xlZXAgYXBuZWEuIEJsb29kIHByZXNzdXJlIDExOC83Ni4gUGxhbjogZGlzY3Vzc2VkIHBvc2l0aW9uYWwgdGhlcmFweSBhbmQgQ1BBUDsgcGF0aWVudCBwcmVmZXJzIENQQVAu"
+              }
+            }
+          ],
+          "id": "doc-4",
+          "subject": {
+            "reference": "Patient/case-cpap-missing-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-missing-ser-5",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "status": "draft",
+          "intent": "order",
+          "code": {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "E0601",
+                "display": "CPAP device"
+              }
+            ],
+            "text": "CPAP device"
+          },
+          "reasonCode": [
+            {
+              "text": "Mild obstructive sleep apnea"
+            }
+          ],
+          "authoredOn": "2026-11-16",
+          "requester": {
+            "display": "Dr. Owen Becker"
+          },
+          "id": "ser-5",
+          "subject": {
+            "reference": "Patient/case-cpap-missing-pt"
+          }
+        }
+      }
+    ]
+  }
+}

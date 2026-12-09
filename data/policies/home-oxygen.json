@@ -1,0 +1,24 @@
+{
+  "id": "home-oxygen",
+  "title": "Home Oxygen Therapy",
+  "version": "2026.1",
+  "payer": "Illustrative policy for demonstration (not an actual payer's policy)",
+  "based_on": "Adapted and simplified from CMS National Coverage Determination 240.2 (public domain)",
+  "services": [{ "system": "HCPCS", "code": "E1390", "display": "Oxygen concentrator" }],
+  "sections": [
+    { "id": "1", "heading": "Scope", "text": "Home oxygen therapy for members with significant hypoxemia due to a chronic lung condition." },
+    { "id": "2.1", "heading": "Qualifying blood gas", "text": "An arterial PaO2 at or below 55 mmHg, or an arterial oxygen saturation at or below 88%, taken at rest on room air within 30 days before the request." },
+    { "id": "2.2", "heading": "Qualifying condition", "text": "The hypoxemia must be related to a chronic condition such as chronic obstructive pulmonary disease, interstitial lung disease, or pulmonary hypertension." },
+    { "id": "2.3", "heading": "Alternative treatment", "text": "The treating clinician must document that alternative treatment measures (for example optimized bronchodilator therapy or pulmonary rehabilitation) have been tried or considered and deemed clinically ineffective." },
+    { "id": "3", "heading": "Required documentation", "text": "Blood gas or oximetry result with date and testing conditions; clinical notes addressing alternative treatments." }
+  ],
+  "criteria": [
+    { "id": "C1", "section": "2.1", "text": "PaO2 ≤ 55 mmHg or SpO2 ≤ 88% at rest on room air within 30 days",
+      "check": { "type": "any_of", "checks": [
+        { "type": "observation", "code": "2703-7", "label": "Arterial PaO2", "op": "<=", "value": 55, "within_days": 30 },
+        { "type": "observation", "code": "59408-5", "label": "SpO2 at rest, room air", "op": "<=", "value": 88, "within_days": 30 }
+      ] } },
+    { "id": "C2", "section": "2.2", "text": "Hypoxemia related to a qualifying chronic lung condition", "check": { "type": "condition", "codes": ["J44.9", "J44.1", "J84.10", "I27.20"] } },
+    { "id": "C3", "section": "2.3", "text": "Alternative treatments tried or considered", "check": { "type": "note", "label": "Alternative treatments documented", "patterns": ["bronchodilator", "pulmonary rehab", "inhaler", "tiotropium", "optimized therapy"] } }
+  ]
+}

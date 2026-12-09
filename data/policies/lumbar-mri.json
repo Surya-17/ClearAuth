@@ -1,0 +1,29 @@
+{
+  "id": "lumbar-mri",
+  "title": "MRI of the Lumbar Spine for Low Back Pain",
+  "version": "2026.1",
+  "payer": "Illustrative policy for demonstration (not an actual payer's policy)",
+  "based_on": "Modeled on commonly published commercial imaging criteria for uncomplicated low back pain",
+  "services": [{ "system": "CPT", "code": "72148", "display": "MRI lumbar spine without contrast" }],
+  "sections": [
+    { "id": "1", "heading": "Scope", "text": "Advanced imaging of the lumbar spine for members presenting with low back pain." },
+    { "id": "2.1", "heading": "Diagnosis", "text": "A documented diagnosis of low back pain or lumbar radiculopathy." },
+    { "id": "2.2", "heading": "Red flags", "text": "Imaging is appropriate at any time when red flags are documented: suspected cauda equina syndrome, saddle anesthesia, progressive neurological deficit, history of cancer, fever, or unexplained weight loss." },
+    { "id": "2.3", "heading": "Conservative therapy", "text": "Without red flags, symptoms must have persisted for at least 6 weeks despite conservative therapy, such as physical therapy (at least 4 sessions) or an NSAID course of at least 6 weeks." },
+    { "id": "3", "heading": "Required documentation", "text": "Clinical notes describing onset, red-flag assessment, and conservative therapy." }
+  ],
+  "criteria": [
+    { "id": "C1", "section": "2.1", "text": "Diagnosis of low back pain or lumbar radiculopathy", "check": { "type": "condition", "codes": ["M54.50", "M54.51", "M54.59", "M54.16", "M54.17"] } },
+    { "id": "C2", "section": "2.2", "text": "Red flags present, or ≥ 6 weeks of symptoms despite conservative therapy",
+      "check": { "type": "any_of", "checks": [
+        { "type": "note", "label": "Red flags documented", "patterns": ["cauda equina", "saddle anesthesia", "progressive neurological deficit", "progressive weakness", "history of cancer", "fever", "unexplained weight loss"] },
+        { "type": "all_of", "checks": [
+          { "type": "condition_duration", "label": "Symptom duration ≥ 6 weeks", "codes": ["M54.50", "M54.51", "M54.59", "M54.16", "M54.17"], "min_days": 42 },
+          { "type": "any_of", "checks": [
+            { "type": "procedure", "label": "Physical therapy ≥ 4 sessions", "codes": ["91251008"], "min_count": 4, "within_days": 120 },
+            { "type": "medication", "label": "NSAID course ≥ 6 weeks", "codes": ["5640", "7258"], "min_days": 42 }
+          ] }
+        ] }
+      ] } }
+  ]
+}

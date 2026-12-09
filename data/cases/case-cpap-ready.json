@@ -1,0 +1,176 @@
+{
+  "id": "case-cpap-ready",
+  "title": "CPAP: moderate OSA",
+  "summary": "AHI 22.4 on in-lab PSG with daytime sleepiness.",
+  "expected": "Approve-ready",
+  "request_date": "2026-11-16",
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "id": "case-cpap-ready",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:case-cpap-ready-case-cpap-ready-pt",
+        "resource": {
+          "resourceType": "Patient",
+          "name": [
+            {
+              "given": [
+                "Harper"
+              ],
+              "family": "Lindqvist"
+            }
+          ],
+          "gender": "male",
+          "birthDate": "1972-03-14",
+          "id": "case-cpap-ready-pt"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-ready-con-2",
+        "resource": {
+          "resourceType": "Condition",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "code": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "G47.33",
+                "display": "Obstructive sleep apnea"
+              }
+            ],
+            "text": "Obstructive sleep apnea"
+          },
+          "onsetDateTime": "2026-10-22",
+          "id": "con-2",
+          "subject": {
+            "reference": "Patient/case-cpap-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-ready-obs-3",
+        "resource": {
+          "resourceType": "Observation",
+          "status": "final",
+          "code": {
+            "coding": [
+              {
+                "system": "urn:clearauth:local",
+                "code": "AHI",
+                "display": "Apnea-hypopnea index (polysomnogram)"
+              }
+            ],
+            "text": "Apnea-hypopnea index (polysomnogram)"
+          },
+          "valueQuantity": {
+            "value": 22.4,
+            "unit": "events/h"
+          },
+          "effectiveDateTime": "2026-10-20",
+          "note": [
+            {
+              "text": "Attended in-lab PSG"
+            }
+          ],
+          "id": "obs-3",
+          "subject": {
+            "reference": "Patient/case-cpap-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-ready-obs-4",
+        "resource": {
+          "resourceType": "Observation",
+          "status": "final",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index"
+              }
+            ],
+            "text": "Body mass index"
+          },
+          "valueQuantity": {
+            "value": 31.2,
+            "unit": "kg/m2"
+          },
+          "effectiveDateTime": "2026-10-22",
+          "id": "obs-4",
+          "subject": {
+            "reference": "Patient/case-cpap-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-ready-doc-5",
+        "resource": {
+          "resourceType": "DocumentReference",
+          "status": "current",
+          "type": {
+            "text": "Sleep medicine consult"
+          },
+          "date": "2026-10-22",
+          "author": [
+            {
+              "display": "Dr. Imani Rhodes"
+            }
+          ],
+          "content": [
+            {
+              "attachment": {
+                "contentType": "text/plain",
+                "data": "NTQteWVhci1vbGQgbWFuIHJlZmVycmVkIGZvciBsb3VkIHNub3JpbmcgYW5kIHdpdG5lc3NlZCBhcG5lYXMgcmVwb3J0ZWQgYnkgaGlzIHBhcnRuZXIuIEhlIHJlcG9ydHMgZXhjZXNzaXZlIGRheXRpbWUgc2xlZXBpbmVzcyBhbmQgZmFsbHMgYXNsZWVwIHdoaWxlIHJlYWRpbmcuIEVwd29ydGggU2xlZXBpbmVzcyBTY2FsZSAxNC4gSW4tbGFiIHBvbHlzb21ub2dyYW0gb24gMTAvMjAgc2hvd2VkIEFISSAyMi40IGV2ZW50cy9oIHdpdGggb3h5Z2VuIG5hZGlyIDg0JS4gQXNzZXNzbWVudDogbW9kZXJhdGUgb2JzdHJ1Y3RpdmUgc2xlZXAgYXBuZWEuIFBsYW46IENQQVAgdHJpYWwsIGF1dG8tdGl0cmF0aW5nLCBtYXNrIGZpdHRpbmcsIGZvbGxvdy11cCBpbiAxMiB3ZWVrcy4="
+              }
+            }
+          ],
+          "id": "doc-5",
+          "subject": {
+            "reference": "Patient/case-cpap-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-cpap-ready-ser-6",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "status": "draft",
+          "intent": "order",
+          "code": {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "E0601",
+                "display": "CPAP device"
+              }
+            ],
+            "text": "CPAP device"
+          },
+          "reasonCode": [
+            {
+              "text": "Moderate obstructive sleep apnea"
+            }
+          ],
+          "authoredOn": "2026-11-16",
+          "requester": {
+            "display": "Dr. Imani Rhodes"
+          },
+          "id": "ser-6",
+          "subject": {
+            "reference": "Patient/case-cpap-ready-pt"
+          }
+        }
+      }
+    ]
+  }
+}

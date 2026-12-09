@@ -1,0 +1,25 @@
+{
+  "id": "semaglutide-t2d",
+  "title": "Semaglutide for Type 2 Diabetes",
+  "version": "2026.1",
+  "payer": "Illustrative policy for demonstration (not an actual payer's policy)",
+  "based_on": "Modeled on common commercial step-therapy criteria for GLP-1 receptor agonists",
+  "services": [{ "system": "RxNorm", "code": "1991302", "display": "Semaglutide" }],
+  "sections": [
+    { "id": "1", "heading": "Scope", "text": "Coverage of semaglutide for glycemic control in adults with type 2 diabetes. Use for weight loss alone is not addressed by this policy." },
+    { "id": "2.1", "heading": "Diagnosis", "text": "A documented diagnosis of type 2 diabetes mellitus." },
+    { "id": "2.2", "heading": "Glycemic control", "text": "A hemoglobin A1c of 7.0% or higher within the past 6 months." },
+    { "id": "2.3", "heading": "Step therapy", "text": "A trial of metformin for at least 90 days with inadequate response, or documented intolerance or contraindication to metformin." },
+    { "id": "2.4", "heading": "Age", "text": "The member must be 18 years of age or older." }
+  ],
+  "criteria": [
+    { "id": "C1", "section": "2.1", "text": "Diagnosis of type 2 diabetes", "check": { "type": "condition", "codes": ["E11.9", "E11.65", "E11.8"] } },
+    { "id": "C2", "section": "2.2", "text": "HbA1c ≥ 7.0% within 6 months", "check": { "type": "observation", "code": "4548-4", "label": "Hemoglobin A1c", "op": ">=", "value": 7.0, "within_days": 183 } },
+    { "id": "C3", "section": "2.3", "text": "Metformin trial ≥ 90 days, or documented intolerance/contraindication",
+      "check": { "type": "any_of", "checks": [
+        { "type": "medication", "label": "Metformin ≥ 90 days", "codes": ["6809"], "min_days": 90 },
+        { "type": "note", "label": "Metformin intolerance or contraindication", "patterns": ["metformin intolerance", "intolerant to metformin", "contraindication to metformin", "metformin is contraindicated"] }
+      ] } },
+    { "id": "C4", "section": "2.4", "text": "Member is at least 18 years old", "check": { "type": "age", "op": ">=", "value": 18 } }
+  ]
+}

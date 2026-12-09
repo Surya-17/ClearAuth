@@ -1,0 +1,28 @@
+{
+  "id": "total-knee",
+  "title": "Total Knee Arthroplasty",
+  "version": "2026.1",
+  "payer": "Illustrative policy for demonstration (not an actual payer's policy)",
+  "based_on": "Modeled on commonly published commercial criteria for elective joint replacement",
+  "services": [{ "system": "CPT", "code": "27447", "display": "Total knee arthroplasty" }],
+  "sections": [
+    { "id": "1", "heading": "Scope", "text": "Elective primary total knee arthroplasty for degenerative joint disease." },
+    { "id": "2.1", "heading": "Diagnosis", "text": "A documented diagnosis of osteoarthritis of the knee." },
+    { "id": "2.2", "heading": "Imaging", "text": "Radiographs showing advanced joint disease, Kellgren-Lawrence grade 3 or 4." },
+    { "id": "2.3", "heading": "Conservative therapy", "text": "At least 3 months of conservative management, including physical therapy (at least 6 sessions within the past 12 months) and anti-inflammatory medication for at least 90 days, unless contraindicated." },
+    { "id": "2.4", "heading": "Functional limitation", "text": "Documented pain and functional limitation affecting activities of daily living, such as walking or climbing stairs." },
+    { "id": "2.5", "heading": "Surgical risk", "text": "Body mass index below 40, or documented clinical justification and optimization plan for members with BMI of 40 or above." },
+    { "id": "3", "heading": "Required documentation", "text": "Radiology report, therapy records, medication history, functional assessment, and current BMI." }
+  ],
+  "criteria": [
+    { "id": "C1", "section": "2.1", "text": "Diagnosis of knee osteoarthritis", "check": { "type": "condition", "codes": ["M17.0", "M17.10", "M17.11", "M17.12"] } },
+    { "id": "C2", "section": "2.2", "text": "Kellgren-Lawrence grade 3 or 4 on radiographs", "check": { "type": "observation", "code": "KL-GRADE", "label": "Kellgren-Lawrence grade", "op": ">=", "value": 3, "within_days": 365 } },
+    { "id": "C3", "section": "2.3", "text": "≥ 6 PT sessions in 12 months and anti-inflammatory medication ≥ 90 days",
+      "check": { "type": "all_of", "checks": [
+        { "type": "procedure", "label": "Physical therapy ≥ 6 sessions", "codes": ["91251008"], "min_count": 6, "within_days": 365 },
+        { "type": "medication", "label": "NSAID ≥ 90 days", "codes": ["5640", "7258"], "min_days": 90 }
+      ] } },
+    { "id": "C4", "section": "2.4", "text": "Functional limitation documented", "check": { "type": "note", "label": "Functional limitation", "patterns": ["difficulty walking", "unable to walk", "stairs", "limits daily activities", "functional limitation", "walks less than"] } },
+    { "id": "C5", "section": "2.5", "text": "BMI below 40", "check": { "type": "observation", "code": "39156-5", "label": "Body mass index", "op": "<", "value": 40, "within_days": 180 } }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "case-mri-early",
+  "title": "Lumbar MRI: 2 weeks of pain",
+  "summary": "Uncomplicated back pain, no conservative therapy yet; red flags negated.",
+  "expected": "Criteria not met",
+  "request_date": "2026-11-16",
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "id": "case-mri-early",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:case-mri-early-case-mri-early-pt",
+        "resource": {
+          "resourceType": "Patient",
+          "name": [
+            {
+              "given": [
+                "Priya"
+              ],
+              "family": "Venkataraman"
+            }
+          ],
+          "gender": "female",
+          "birthDate": "1990-05-21",
+          "id": "case-mri-early-pt"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-mri-early-con-2",
+        "resource": {
+          "resourceType": "Condition",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "code": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "M54.50",
+                "display": "Low back pain, unspecified"
+              }
+            ],
+            "text": "Low back pain, unspecified"
+          },
+          "onsetDateTime": "2026-11-02",
+          "id": "con-2",
+          "subject": {
+            "reference": "Patient/case-mri-early-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-mri-early-med-3",
+        "resource": {
+          "resourceType": "MedicationStatement",
+          "status": "active",
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "5640",
+                "display": "Ibuprofen 400 mg tablet"
+              }
+            ],
+            "text": "Ibuprofen 400 mg tablet"
+          },
+          "effectivePeriod": {
+            "start": "2026-11-03"
+          },
+          "dosage": [
+            {
+              "text": "400 mg every 8 hours as needed"
+            }
+          ],
+          "id": "med-3",
+          "subject": {
+            "reference": "Patient/case-mri-early-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-mri-early-doc-4",
+        "resource": {
+          "resourceType": "DocumentReference",
+          "status": "current",
+          "type": {
+            "text": "Urgent care visit"
+          },
+          "date": "2026-11-04",
+          "author": [
+            {
+              "display": "Dr. Marcus Feld"
+            }
+          ],
+          "content": [
+            {
+              "attachment": {
+                "contentType": "text/plain",
+                "data": "MzYteWVhci1vbGQgd2l0aCBsb3cgYmFjayBwYWluIGZvciAyIGRheXMgYWZ0ZXIgbGlmdGluZyBib3hlcy4gUGFpbiBpcyBub24tcmFkaWF0aW5nLiBTaGUgZGVuaWVzIHNhZGRsZSBhbmVzdGhlc2lhLCBkZW5pZXMgYm93ZWwgb3IgYmxhZGRlciBjaGFuZ2VzLCBubyBmZXZlciwgbm8gaGlzdG9yeSBvZiBjYW5jZXIsIGFuZCBubyB1bmV4cGxhaW5lZCB3ZWlnaHQgbG9zcy4gTmV1cm8gZXhhbSBub3JtYWwuIFBsYW46IGlidXByb2ZlbiwgYWN0aXZpdHkgYXMgdG9sZXJhdGVkLCByZXR1cm4gaWYgd29yc2UuIFBhdGllbnQgYXNrcyBmb3IgYW4gTVJJLg=="
+              }
+            }
+          ],
+          "id": "doc-4",
+          "subject": {
+            "reference": "Patient/case-mri-early-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-mri-early-ser-5",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "status": "draft",
+          "intent": "order",
+          "code": {
+            "coding": [
+              {
+                "system": "http://www.ama-assn.org/go/cpt",
+                "code": "72148",
+                "display": "MRI lumbar spine without contrast"
+              }
+            ],
+            "text": "MRI lumbar spine without contrast"
+          },
+          "reasonCode": [
+            {
+              "text": "Low back pain"
+            }
+          ],
+          "authoredOn": "2026-11-16",
+          "requester": {
+            "display": "Dr. Marcus Feld"
+          },
+          "id": "ser-5",
+          "subject": {
+            "reference": "Patient/case-mri-early-pt"
+          }
+        }
+      }
+    ]
+  }
+}

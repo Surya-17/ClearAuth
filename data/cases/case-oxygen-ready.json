@@ -1,0 +1,172 @@
+{
+  "id": "case-oxygen-ready",
+  "title": "Home oxygen: COPD",
+  "summary": "Resting SpO2 86% on room air; bronchodilators optimized.",
+  "expected": "Approve-ready",
+  "request_date": "2026-11-16",
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "id": "case-oxygen-ready",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:case-oxygen-ready-case-oxygen-ready-pt",
+        "resource": {
+          "resourceType": "Patient",
+          "name": [
+            {
+              "given": [
+                "Walter"
+              ],
+              "family": "Okonkwo"
+            }
+          ],
+          "gender": "male",
+          "birthDate": "1949-12-09",
+          "id": "case-oxygen-ready-pt"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-oxygen-ready-con-2",
+        "resource": {
+          "resourceType": "Condition",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "code": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "J44.9",
+                "display": "Chronic obstructive pulmonary disease"
+              }
+            ],
+            "text": "Chronic obstructive pulmonary disease"
+          },
+          "onsetDateTime": "2019-04-01",
+          "id": "con-2",
+          "subject": {
+            "reference": "Patient/case-oxygen-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-oxygen-ready-obs-3",
+        "resource": {
+          "resourceType": "Observation",
+          "status": "final",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation by pulse oximetry (at rest, room air)"
+              }
+            ],
+            "text": "Oxygen saturation by pulse oximetry (at rest, room air)"
+          },
+          "valueQuantity": {
+            "value": 86,
+            "unit": "%"
+          },
+          "effectiveDateTime": "2026-11-10",
+          "note": [
+            {
+              "text": "At rest, room air, 10 minutes"
+            }
+          ],
+          "id": "obs-3",
+          "subject": {
+            "reference": "Patient/case-oxygen-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-oxygen-ready-med-4",
+        "resource": {
+          "resourceType": "MedicationStatement",
+          "status": "active",
+          "medicationCodeableConcept": {
+            "text": "Tiotropium inhalation spray"
+          },
+          "effectivePeriod": {
+            "start": "2025-02-01"
+          },
+          "dosage": [
+            {
+              "text": "2 puffs daily"
+            }
+          ],
+          "id": "med-4",
+          "subject": {
+            "reference": "Patient/case-oxygen-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-oxygen-ready-doc-5",
+        "resource": {
+          "resourceType": "DocumentReference",
+          "status": "current",
+          "type": {
+            "text": "Pulmonology follow-up"
+          },
+          "date": "2026-11-10",
+          "author": [
+            {
+              "display": "Dr. Selin Arslan"
+            }
+          ],
+          "content": [
+            {
+              "attachment": {
+                "contentType": "text/plain",
+                "data": "NzcteWVhci1vbGQgd2l0aCBzZXZlcmUgQ09QRCAoRkVWMSAzOCUgcHJlZGljdGVkKS4gUmVzdGluZyBTcE8yIDg2JSBvbiByb29tIGFpciB0b2RheSBhZnRlciAxMCBtaW51dGVzIHNlYXRlZC4gQWxyZWFkeSBvbiBvcHRpbWl6ZWQgYnJvbmNob2RpbGF0b3IgdGhlcmFweSB3aXRoIHRpb3Ryb3BpdW0gYW5kIGNvbXBsZXRlZCBwdWxtb25hcnkgcmVoYWIgaW4gMjAyNSB3aXRob3V0IGltcHJvdmVtZW50IGluIHJlc3Rpbmcgc2F0dXJhdGlvbi4gUGxhbjogc3RhcnQgaG9tZSBveHlnZW4gMiBML21pbiBjb250aW51b3VzIHZpYSBjb25jZW50cmF0b3Iu"
+              }
+            }
+          ],
+          "id": "doc-5",
+          "subject": {
+            "reference": "Patient/case-oxygen-ready-pt"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:case-oxygen-ready-ser-6",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "status": "draft",
+          "intent": "order",
+          "code": {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "E1390",
+                "display": "Oxygen concentrator"
+              }
+            ],
+            "text": "Oxygen concentrator"
+          },
+          "reasonCode": [
+            {
+              "text": "Chronic hypoxemic respiratory failure due to COPD"
+            }
+          ],
+          "authoredOn": "2026-11-16",
+          "requester": {
+            "display": "Dr. Selin Arslan"
+          },
+          "id": "ser-6",
+          "subject": {
+            "reference": "Patient/case-oxygen-ready-pt"
+          }
+        }
+      }
+    ]
+  }
+}
