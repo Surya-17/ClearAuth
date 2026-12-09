@@ -14,7 +14,7 @@
   ],
   "criteria": [
     { "id": "C1", "section": "2.1", "text": "Diagnosis of type 2 diabetes", "check": { "type": "condition", "codes": ["E11.9", "E11.65", "E11.8"] } },
-    { "id": "C2", "section": "2.2", "text": "HbA1c ≥ 7.0% within 6 months", "check": { "type": "observation", "code": "4548-4", "label": "Hemoglobin A1c", "op": ">=", "value": 7.0, "within_days": 183 } },
+    { "id": "C2", "section": "2.2", "text": "HbA1c ≥ 7.0% within 6 months", "check": { "type": "observation", "code": "4548-4", "label": "Hemoglobin A1c", "op": ">=", "value": 7, "within_days": 183 } },
     { "id": "C3", "section": "2.3", "text": "Metformin trial ≥ 90 days, or documented intolerance/contraindication",
       "check": { "type": "any_of", "checks": [
         { "type": "medication", "label": "Metformin ≥ 90 days", "codes": ["6809"], "min_days": 90 },
